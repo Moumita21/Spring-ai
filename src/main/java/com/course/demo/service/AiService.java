@@ -1,6 +1,7 @@
 
 package com.course.demo.service;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.ai.chat.client.ChatClient;
 
 import java.io.WriteAbortedException;
@@ -16,26 +17,41 @@ import org.springframework.stereotype.Service;
 
 import com.course.demo.DTO.AiResponse;
 
+import reactor.core.publisher.Flux;
+
 @Service
 public class AiService {
 
     private final ChatClient chatClient;
-
+    private final ChatClient recipeClient;
     public AiService(ChatClient.Builder builder) {
-        this.chatClient = builder.build();
+//    	ChatClient.Builder originalBuilder=builder.defaultSystem("Act as a java developre");
+//        this.chatClient = originalBuilder.build();
+//        
+//        
+//        ChatClient.Builder recipeBuilder=builder.clone();
+//        this.recipeClient=recipeBuilder.defaultSystem("You are a cook").build();
+        
+        
+    	   this.chatClient=builder.defaultSystem("Act as a java developre").build();
+        
+        
+    	   this.recipeClient=builder.clone().defaultSystem("You are a cook").build();
     }
     
     
 
-    public String ask(String language, String code) {
+    public Flux<String> ask(String language, String code) {
 //    	PromptTemplate promptTemplate=new PromptTemplate("Write a sort {language} code snippet"+" that demostrate {code}"+" Include comments explaining each step");
 //    	
 //    	Prompt prompt= promptTemplate.create(Map.of("language",language,
 //    			"code",code));
-    	
-    	
-		return chatClient.prompt().user(u -> u.text("write a short {language} code snippet that demostrate {code}").
+		String expert= chatClient.prompt().user(u -> u.text("write a short {language} code snippet that demostrate {code}").
 				param("language",language).param("code",code)).call().content();
+		
+		@Nullable Flux<String> ans=recipeClient.prompt().user(u->u.text("If you understood then explain what is happening here"
+				+expert)).stream().entity(AiResponse.class);
+		return ans;
 		
     
     	

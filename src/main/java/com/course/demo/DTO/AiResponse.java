@@ -1,5 +1,7 @@
 package com.course.demo.DTO;
 
-public class AiResponse {
+public record AiResponse(
+		String generateCode, String explanation) {
 
+	
 }

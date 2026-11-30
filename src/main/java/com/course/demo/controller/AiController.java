@@ -2,8 +2,12 @@
 package com.course.demo.controller;
 
 import com.course.demo.DTO.AiRequest;
+import com.course.demo.DTO.AiResponse;
 import com.course.demo.service.AiService;
 
+import reactor.core.publisher.Flux;
+
+import java.awt.PageAttributes.MediaType;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -19,8 +23,8 @@ public class AiController {
         this.aiService = aiService;
     }
 
-    @GetMapping("/ask")
-    public String ask(@RequestParam AiRequest request) {
+    @GetMapping(value="/ask", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> ask(@RequestParam AiRequest request) {
 
         return aiService.ask(request.getLanguage(),request.getCode());
     }
