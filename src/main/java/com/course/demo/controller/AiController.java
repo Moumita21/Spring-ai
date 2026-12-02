@@ -12,6 +12,7 @@ import java.awt.PageAttributes.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.*;
 
 @RestController
 public class AiController {
@@ -23,8 +24,8 @@ public class AiController {
         this.aiService = aiService;
     }
 
-    @GetMapping(value="/ask", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<String> ask(@RequestParam AiRequest request) {
+    @GetMapping(value="/ask", produces = "text/event-stream")
+    public Flux<AiResponse> ask(@RequestParam AiRequest request) {
 
         return aiService.ask(request.getLanguage(),request.getCode());
     }
