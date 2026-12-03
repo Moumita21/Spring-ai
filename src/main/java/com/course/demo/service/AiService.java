@@ -1,20 +1,8 @@
 
 package com.course.demo.service;
 
-import org.apache.tomcat.util.digester.Digester.GeneratedCodeLoader;
-import org.jspecify.annotations.Nullable;
-
 import org.springframework.ai.chat.client.ChatClient;
-
-import java.io.WriteAbortedException;
-import java.util.List;
-import java.util.Map;
-
-import org.springframework.ai.chat.messages.AssistantMessage;
-import org.springframework.ai.chat.messages.SystemMessage;
-import org.springframework.ai.chat.messages.UserMessage;
-import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.stereotype.Service;
 
 import com.course.demo.DTO.AiResponse;
@@ -38,7 +26,7 @@ public class AiService {
     	   this.chatClient=builder.defaultSystem("Act as a java developre").build();
         
         
-    	   this.recipeClient=builder.clone().defaultSystem("You are a cook").build();
+    	   this.recipeClient=builder.clone().defaultSystem("You are a cook").defaultAdvisors(new SimpleLoggerAdvisor()).build();
     }
     
     
