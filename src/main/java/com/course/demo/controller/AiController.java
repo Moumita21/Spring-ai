@@ -27,6 +27,6 @@ public class AiController {
     @GetMapping(value="/ask", produces = "text/event-stream")
     public Flux<AiResponse> ask(@RequestParam AiRequest request) {
 
-        return aiService.ask(request.getLanguage(),request.getCode());
+        return aiService.ask(request.getLanguage(),request.getCode(),request.getConversionId());
     }
 }
