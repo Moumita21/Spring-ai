@@ -29,18 +29,16 @@ public class AiService {
 //        this.recipeClient=recipeBuilder.defaultSystem("You are a cook").build();
         
         
-//    	   this.chatClient=builder.defaultSystem("Act as a java developer")
+//    	   this.chatClient=builder.defaultSystem("Act as a java developre")
 //    			   .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build()).build();
     	
-    	SafeGuardAdvisor safeGuard=SafeGuardAdvisor.builder().sensitiveWords(List.of("Password","credit card"))
-    			.failureResponse("Sorry, I cann't help you with that").build();
-    	
-    	
+    	SafeGuardAdvisor safeGuard=SafeGuardAdvisor.builder().sensitiveWords(List.of("Password","credit card")).failureResponse("Sorry, I cann't help you with that")
+    			.build();
     	this.chatClient=builder.defaultSystem("Act as a java developer").defaultAdvisors(safeGuard,
     			MessageChatMemoryAdvisor.builder(chatMemory).build(),new SimpleLoggerAdvisor()).build();
         
         
-    	this.recipeClient=builder.clone().defaultSystem("You are a cook").defaultAdvisors(new SimpleLoggerAdvisor()).build();
+    	   this.recipeClient=builder.clone().defaultSystem("You are a cook").defaultAdvisors(new SimpleLoggerAdvisor()).build();
     }
     
     
@@ -51,8 +49,7 @@ public class AiService {
 //    	Prompt prompt= promptTemplate.create(Map.of("language",language,
 //    			"code",code));
 		String expert= chatClient.prompt().user(u -> u.text("write a short {language} code snippet that demostrate {code}").
-				param("language",language).param("code",code)).advisors(a->a.param(ChatMemory.CONVERSATION_ID, conversionId))
-				.call().content();
+				param("language",language).param("code",code)).advisors(a->a.param(ChatMemory.CONVERSATION_ID, conversionId)).call().content();
 		
 		Flux<AiResponse> ans=recipeClient.prompt().user(u->u.text("If you understood then explain what is happening here"
 				+expert)).stream().content().map(text-> new AiResponse(expert, text));
